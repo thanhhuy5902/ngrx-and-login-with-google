@@ -1,0 +1,22 @@
+
+
+1/ Tạo Project
+2/ cài NgRx store
+3/ cài NgRx Effect
+4/ cài material
+5/ tạo model(code)
+6/tạo service (code)
+7/ tạo page(code)
+8/ set route(code)
+9/ folder chứa reducer,actions,state,effects
+10/ viết state
+11/ viết actions
+12/ viết reducer
+13/ viết effects
+14/ đăng ký effects
+15/ đăng ký reducers
+16/ thêm provideHttpClient
+17/ vào component gọi actions getAllCharacter
+18/ subscribe vào mảng subscriptions
+19/ console.log ra xem
+20/ binding
