@@ -1,23 +1,112 @@
-@if (isLoadingCharacterDetail$|async){
-  <mat-spinner></mat-spinner>
-}@else{
-  @if (characterDetail$ | async; as item) {
-    <mat-card class="example-card" appearance="outlined">
-      <mat-card-header>
-        <div mat-card-avatar class="example-header-image"></div>
-        <mat-card-title>{{item.name}}</mat-card-title>
-        <mat-card-subtitle>{{item.ki}}</mat-card-subtitle>
-      </mat-card-header>
-      <img mat-card-image src="{{item.image}}" alt="Photo of a Character">
-      <mat-card-content>
-        <p>
-          {{item.description}}
-        </p>
-      </mat-card-content>
-      <mat-card-actions>
-        <img mat-card-image src="{{item.originPlanet?.image}}" alt="Photo of a Character">
+<!--@if (isLoadingCharacterDetail$ | async) {-->
+<!--  <div class="loading-wrap">-->
+<!--    <mat-spinner></mat-spinner>-->
+<!--  </div>-->
+<!--} @else {-->
+<!--  @if (characterDetail$ | async; as item) {-->
+<!--    <div class="detail-page">-->
+<!--      <section class="hero" [style.background-image]="'url(' + item.image + ')'">-->
+<!--        <div class="overlay"></div>-->
+<!--        <div class="hero-content">-->
+<!--          <h1 class="name">{{ item.name }}</h1>-->
+<!--          <div class="badges">-->
+<!--            <span class="badge">Race: {{ item.race }}</span>-->
+<!--            <span class="badge">Gender: {{ item.gender }}</span>-->
+<!--            <span class="badge">Affiliation: {{ item.affiliation }}</span>-->
+<!--            <span class="badge power">KI: {{ item.ki }} / {{ item.maxKi }}</span>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </section>-->
 
-      </mat-card-actions>
-    </mat-card>
-  }
-}
+<!--      <section class="content-grid">-->
+<!--        <mat-card class="panel about" appearance="outlined">-->
+<!--          <mat-card-header>-->
+<!--            <mat-card-title>About</mat-card-title>-->
+<!--            <mat-card-subtitle>ID: {{ item.id }}</mat-card-subtitle>-->
+<!--          </mat-card-header>-->
+<!--          <mat-card-content>-->
+<!--            <p class="description">{{ item.description }}</p>-->
+
+<!--            <div class="stats">-->
+<!--              <div class="stat">-->
+<!--                <span class="label">Race</span>-->
+<!--                <span class="value">{{ item.race }}</span>-->
+<!--              </div>-->
+<!--              <div class="stat">-->
+<!--                <span class="label">Gender</span>-->
+<!--                <span class="value">{{ item.gender }}</span>-->
+<!--              </div>-->
+<!--              <div class="stat">-->
+<!--                <span class="label">Affiliation</span>-->
+<!--                <span class="value">{{ item.affiliation }}</span>-->
+<!--              </div>-->
+<!--              <div class="stat">-->
+<!--                <span class="label">KI</span>-->
+<!--                <span class="value">{{ item.ki }}</span>-->
+<!--              </div>-->
+<!--              <div class="stat">-->
+<!--                <span class="label">Max KI</span>-->
+<!--                <span class="value">{{ item.maxKi }}</span>-->
+<!--              </div>-->
+<!--              <div class="stat">-->
+<!--                <span class="label">Deleted At</span>-->
+<!--                <span class="value">{{ item.deletedAt }}</span>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </mat-card-content>-->
+<!--        </mat-card>-->
+
+<!--        <mat-card class="panel origin" appearance="outlined">-->
+<!--          <mat-card-header>-->
+<!--            <mat-card-title>Origin Planet</mat-card-title>-->
+<!--            <mat-card-subtitle>#{{ item.originPlanet?.id }} • {{ item.originPlanet?.name }}</mat-card-subtitle>-->
+<!--          </mat-card-header>-->
+<!--          <mat-card-content>-->
+<!--            <div class="origin-content">-->
+<!--              <div class="origin-image">-->
+<!--                <img [src]="item.originPlanet?.image" alt="origin planet" />-->
+<!--              </div>-->
+<!--              <div class="origin-info">-->
+<!--                <div class="origin-badges">-->
+<!--                  <span class="badge" [class.badge-danger]="item.originPlanet?.isDestroyed">-->
+<!--                    {{ item.originPlanet?.isDestroyed ? 'Destroyed' : 'Intact' }}-->
+<!--                  </span>-->
+<!--                </div>-->
+<!--                <p class="origin-desc">{{ item.originPlanet?.description }}</p>-->
+<!--                <div class="meta">-->
+<!--                  <div>Deleted At: {{ item.originPlanet?.deletedAt }}</div>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </mat-card-content>-->
+<!--        </mat-card>-->
+
+<!--        <mat-card class="panel transformations" appearance="outlined">-->
+<!--          <mat-card-header>-->
+<!--            <mat-card-title>Transformations</mat-card-title>-->
+<!--          </mat-card-header>-->
+<!--          <mat-card-content>-->
+<!--            @if (item.transformations?.length) {-->
+<!--              <div class="trans-list">-->
+<!--                @for (t of item.transformations; track t.id) {-->
+<!--                  <div class="trans-card">-->
+<!--                    <div class="thumb">-->
+<!--                      <img [src]="t.image" alt="{{ t.name }}" />-->
+<!--                    </div>-->
+<!--                    <div class="trans-info">-->
+<!--                      <div class="trans-name">{{ t.name }}</div>-->
+<!--                      <div class="trans-ki">KI: {{ t.ki }}</div>-->
+<!--                      <div class="trans-meta">ID: {{ t.id }} • Deleted At: {{ t.deletedAt }}</div>-->
+<!--                    </div>-->
+<!--                  </div>-->
+<!--                }-->
+<!--              </div>-->
+<!--            } @else {-->
+<!--              <div class="empty">No transformations</div>-->
+<!--            }-->
+<!--          </mat-card-content>-->
+<!--        </mat-card>-->
+<!--      </section>-->
+<!--    </div>-->
+<!--  }-->
+<!--}-->

@@ -1,6 +1,6 @@
 
-<button mat-button (click)="loginWithGoogle()">Login</button>
-<button mat-button (click)="logout()">Logout</button>
+<!--<button mat-button (click)="loginWithGoogle()">Login</button>-->
+<!--<button mat-button (click)="logout()">Logout</button>-->
 
 
 
@@ -33,5 +33,61 @@
 <!--  </div>-->
 
 <!--}-->
+
+
+<form [formGroup]="productForm">
+  <mat-form-field appearance="outline">
+    <mat-label>id</mat-label>
+    <input matInput placeholder="Placeholder" formControlName="id">
+    <mat-hint>Hint</mat-hint>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>name</mat-label>
+    <input matInput placeholder="Placeholder" formControlName="name">
+    <mat-hint>Hint</mat-hint>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>description</mat-label>
+    <input matInput placeholder="Placeholder" formControlName="description">
+    <mat-hint>Hint</mat-hint>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Price</mat-label>
+    <input matInput type="number" placeholder="Placeholder"  formControlName="price">
+    <mat-hint>Hint</mat-hint>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>image</mat-label>
+    <input matInput placeholder="Placeholder" formControlName="image">
+    <mat-hint>Hint</mat-hint>
+  </mat-form-field>
+
+  <button mat-button (click)="addProduct()" >Add Product </button>
+</form>
+
+
+@for (item of (productsList$|async);track item.id){
+  <mat-card class="example-card" appearance="outlined" (click)="navigateToDetail(item.id)">
+    <mat-card-header>
+      <div mat-card-avatar class="example-header-image"></div>
+      <mat-card-title>{{item.id}}</mat-card-title>
+      <mat-card-subtitle>{{item.name}}</mat-card-subtitle>
+    </mat-card-header>
+    <img mat-card-image src="{{item.image}}" alt="Photo of a Shiba Inu">
+    <mat-card-content>
+      <p>
+        {{item.description}}
+      </p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-button>LIKE</button>
+      <button mat-button>SHARE</button>
+    </mat-card-actions>
+  </mat-card>
+}
 
 

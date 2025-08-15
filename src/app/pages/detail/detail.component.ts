@@ -16,7 +16,9 @@ import {
   MatCardTitle
 } from '@angular/material/card';
 import {MatButton} from '@angular/material/button';
-
+import {ProductState} from '../../ngrx/state/product.state';
+import {ProductModel} from '../../models/product.model';
+import * as ProductActions from '../../ngrx/actions/product.actions';
 @Component({
   selector: 'app-detail',
   imports: [
@@ -39,10 +41,13 @@ export class DetailComponent implements OnInit, OnDestroy {
   characterDetail$ !: Observable<CharacterItemModel>
   isLoadingCharacterDetail$ !: Observable<boolean>;
   subscriptions: Subscription[] = [];
+  productDetail$ !: Observable<ProductModel>;
+
   constructor(
     private activatedRoute : ActivatedRoute,
     private store: Store<{
-      character: CharacterState
+      character: CharacterState,
+      product: ProductState
     }>
 
   ) {
@@ -50,18 +55,27 @@ export class DetailComponent implements OnInit, OnDestroy {
     console.log(id)
     this.isLoadingCharacterDetail$ = this.store.select('character','isLoading')
     this.characterDetail$ = this.store.select('character','characterDetail')
-    this.store.dispatch(CharacterActions.getCharacterById({id: id}))
+    this.productDetail$ = this.store.select('product', 'productDetail');
+    this.store.dispatch(ProductActions.getProductDetail({productId:id}))
+    // this.store.dispatch(CharacterActions.getCharacterById({id: id}))
   }
 
   ngOnInit() {
     this.subscriptions.push(
-      this.characterDetail$.subscribe((character) =>{
-        console.log(character);
+      // this.characterDetail$.subscribe((character) =>{
+      //   console.log(character);
+      // }),
+      this.productDetail$.subscribe((product:ProductModel) =>{
+        if(product.id){
+          console.log(product);
+        }
       })
     )
   }
 
   ngOnDestroy() {
+    this.subscriptions.forEach(subscription => subscription.unsubscribe());
+    // this.store.dispatch(CharacterActions.resetCharacterDetail());
   }
 
 
