@@ -1,4 +1,193 @@
 /* You can add global styles to this file, and also import other style files */
 
+
+/* These tokens are generated using https://themes.angular-material.dev/ */
+/* Preview: https://themes.angular-material.dev/?bold-font-weight=700&brand-font-family=Open%20Sans&medium-font-weight=500&plain-font-family=Rubik&regular-font-weight=400&seed-error=%23ba1a1a&seed-neutral=%23857370&seed-neutral-variant=%238b716c&seed-primary=%23E76550&seed-secondary=%238a4e43&seed-tertiary=%23785a00 */
+/* Seed Colors: primary: #E76550, secondary: #8a4e43, tertiary: #785a00, error: #ba1a1a, neutral: #857370, neutral-variant: #8b716c */
+/* Seed Typography: plain-font-family: Rubik, brand-font-family: Open Sans, bold-font-weight: 700, medium-font-weight: 500, regular-font-weight: 400 */
+
+/* Make sure to import fonts in `<head>` of html */
+/*
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Open Sans&family=Rubik&display=swap');
+</style>
+
+OR
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open Sans&family=Rubik&display=swap">
+*/
+
+@use "@angular/material" as mat;
+
+
+/* Light Theme */
+:root, :host {
+  @include mat.theme-overrides((
+    primary: #a83727,
+    on-primary: #ffffff,
+    primary-container: #ffdad4,
+    on-primary-container: #400200,
+    inverse-primary: #ffb4a7,
+    primary-fixed: #ffdad4,
+    primary-fixed-dim: #ffb4a7,
+    on-primary-fixed: #400200,
+    on-primary-fixed-variant: #872012,
+    secondary: #8a4e43,
+    on-secondary: #ffffff,
+    secondary-container: #ffdad4,
+    on-secondary-container: #370d07,
+    secondary-fixed: #ffdad4,
+    secondary-fixed-dim: #ffb4a6,
+    on-secondary-fixed: #370d07,
+    on-secondary-fixed-variant: #6e372d,
+    tertiary: #785a00,
+    on-tertiary: #ffffff,
+    tertiary-container: #ffdf9b,
+    on-tertiary-container: #251a00,
+    tertiary-fixed: #ffdf9b,
+    tertiary-fixed-dim: #eac165,
+    on-tertiary-fixed: #251a00,
+    on-tertiary-fixed-variant: #5b4300,
+    background: #fef8f7,
+    on-background: #1d1b1b,
+    surface: #fef8f7,
+    surface-dim: #ded9d8,
+    surface-bright: #fef8f7,
+    surface-container-lowest: #ffffff,
+    surface-container-low: #f8f2f1,
+    surface-container: #f3eceb,
+    surface-container-high: #ede7e6,
+    surface-container-highest: #e7e1e0,
+    on-surface: #1d1b1b,
+    shadow: #000000,
+    scrim: #000000,
+    surface-tint: #6b5b58,
+    inverse-surface: #32302f,
+    inverse-on-surface: #f5efee,
+    outline: #807472,
+    outline-variant: #d3c3c0,
+    neutral: #7a7675,
+    neutral10: #1d1b1b,
+    error: #ba1a1a,
+    error-container: #ffdad6,
+    on-error: #ffffff,
+    on-error-container: #410002,
+    surface-variant: #f0dfdc,
+    on-surface-variant: #4f4442,
+    neutral-variant: #817472,
+    neutral-variant20: #382e2c,
+    inverse-secondary: #ffb4a6,
+    inverse-tertiary: #eac165,
+  ));
+}
+
+/* Dark Theme */
+.dark {
+  @include mat.theme-overrides((
+    primary: #ffb4a7,
+    on-primary: #670500,
+    primary-container: #872012,
+    on-primary-container: #ffdad4,
+    inverse-primary: #a83727,
+    primary-fixed: #ffdad4,
+    primary-fixed-dim: #ffb4a7,
+    on-primary-fixed: #400200,
+    on-primary-fixed-variant: #872012,
+    secondary: #ffb4a6,
+    on-secondary: #522219,
+    secondary-container: #6e372d,
+    on-secondary-container: #ffdad4,
+    secondary-fixed: #ffdad4,
+    secondary-fixed-dim: #ffb4a6,
+    on-secondary-fixed: #370d07,
+    on-secondary-fixed-variant: #6e372d,
+    tertiary: #eac165,
+    on-tertiary: #3f2e00,
+    tertiary-container: #5b4300,
+    on-tertiary-container: #ffdf9b,
+    tertiary-fixed: #ffdf9b,
+    tertiary-fixed-dim: #eac165,
+    on-tertiary-fixed: #251a00,
+    on-tertiary-fixed-variant: #5b4300,
+    background: #151313,
+    on-background: #e7e1e0,
+    surface: #151313,
+    surface-dim: #151313,
+    surface-bright: #3b3938,
+    surface-container-lowest: #0f0e0e,
+    surface-container-low: #1d1b1b,
+    surface-container: #211f1f,
+    surface-container-high: #2c2929,
+    surface-container-highest: #373434,
+    on-surface: #e7e1e0,
+    shadow: #000000,
+    scrim: #000000,
+    surface-tint: #d7c2be,
+    inverse-surface: #e7e1e0,
+    inverse-on-surface: #32302f,
+    outline: #9b8e8c,
+    outline-variant: #4f4442,
+    neutral: #7a7675,
+    neutral10: #1d1b1b,
+    error: #ffb4ab,
+    error-container: #93000a,
+    on-error: #690005,
+    on-error-container: #ffdad6,
+    surface-variant: #4f4442,
+    on-surface-variant: #d3c3c0,
+    neutral-variant: #817472,
+    neutral-variant20: #382e2c,
+    inverse-secondary: #8a4e43,
+    inverse-tertiary: #785a00,
+  ));
+}
+
+/* Typography */
+:root, :host {
+  /* core typography tokens are not generating css variables, hence below */
+  --mat-sys-brand-font-family: Open Sans;
+  --mat-sys-plain-font-family: Rubik;
+  --mat-sys-bold-font-weight: 700;
+  --mat-sys-medium-font-weight: 500;
+  --mat-sys-regular-font-weight: 400;
+
+  @include mat.theme-overrides((
+    brand-family: Open Sans,
+    plain-family: Rubik,
+    bold-weight: 700,
+    medium-weight: 500,
+    regular-weight: 400,
+    headline-large-font: var(--mat-sys-brand-font-family),
+    headline-medium-font: var(--mat-sys-brand-font-family),
+    headline-small-font: var(--mat-sys-brand-font-family),
+    display-large-font: var(--mat-sys-brand-font-family),
+    display-medium-font: var(--mat-sys-brand-font-family),
+    display-small-font: var(--mat-sys-brand-font-family),
+    title-large-font: var(--mat-sys-brand-font-family),
+    body-large: var(--mat-sys-body-large-weight) var(--mat-sys-body-large-size) / var(--mat-sys-body-large-line-height) var(--mat-sys-body-large-font),
+    body-medium: var(--mat-sys-body-medium-weight) var(--mat-sys-body-medium-size) / var(--mat-sys-body-medium-line-height) var(--mat-sys-body-medium-font),
+    body-small: var(--mat-sys-body-small-weight) var(--mat-sys-body-small-size) / var(--mat-sys-body-small-line-height) var(--mat-sys-body-small-font),
+    label-large: var(--mat-sys-label-large-weight) var(--mat-sys-label-large-size) / var(--mat-sys-label-large-line-height) var(--mat-sys-label-large-font),
+    label-medium: var(--mat-sys-label-medium-weight) var(--mat-sys-label-medium-size) / var(--mat-sys-label-medium-line-height) var(--mat-sys-label-medium-font),
+    label-small: var(--mat-sys-label-small-weight) var(--mat-sys-label-small-size) / var(--mat-sys-label-small-line-height) var(--mat-sys-label-small-font),
+    title-large: var(--mat-sys-title-large-weight) var(--mat-sys-title-large-size) / var(--mat-sys-title-large-line-height) var(--mat-sys-title-large-font),
+    title-medium: var(--mat-sys-title-medium-weight) var(--mat-sys-title-medium-size) / var(--mat-sys-title-medium-line-height) var(--mat-sys-title-medium-font),
+    title-small: var(--mat-sys-title-small-weight) var(--mat-sys-title-small-size) / var(--mat-sys-title-small-line-height) var(--mat-sys-title-small-font),
+    headline-large: var(--mat-sys-headline-large-weight) var(--mat-sys-headline-large-size) / var(--mat-sys-headline-large-line-height) var(--mat-sys-headline-large-font),
+    headline-medium: var(--mat-sys-headline-medium-weight) var(--mat-sys-headline-medium-size) / var(--mat-sys-headline-medium-line-height) var(--mat-sys-headline-medium-font),
+    headline-small: var(--mat-sys-headline-small-weight) var(--mat-sys-headline-small-size) / var(--mat-sys-headline-small-line-height) var(--mat-sys-headline-small-font),
+    display-large: var(--mat-sys-display-large-weight) var(--mat-sys-display-large-size) / var(--mat-sys-display-large-line-height) var(--mat-sys-display-large-font),
+    display-medium: var(--mat-sys-display-medium-weight) var(--mat-sys-display-medium-size) / var(--mat-sys-display-medium-line-height) var(--mat-sys-display-medium-font),
+    display-small: var(--mat-sys-display-small-weight) var(--mat-sys-display-small-size) / var(--mat-sys-display-small-line-height) var(--mat-sys-display-small-font),
+    body-large-font: var(--mat-sys-plain-font-family),
+    body-medium-font: var(--mat-sys-plain-font-family),
+    body-small-font: var(--mat-sys-plain-font-family),
+    label-large-font: var(--mat-sys-plain-font-family),
+    label-medium-font: var(--mat-sys-plain-font-family),
+    label-small-font: var(--mat-sys-plain-font-family),
+    title-medium-font: var(--mat-sys-plain-font-family),
+    title-small-font: var(--mat-sys-plain-font-family),
+  ));
+}
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

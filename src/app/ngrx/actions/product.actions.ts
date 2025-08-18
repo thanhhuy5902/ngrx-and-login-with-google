@@ -2,7 +2,7 @@ import {createAction, props} from '@ngrx/store';
 import {ProductModel} from '../../models/product.model';
 
 export const getAllProducts = createAction(
-  '[Product] Get All Products'
+  '[Product] Get All Products', props<{idToken: string}>()
 );
 
 export const getAllProductsSuccess = createAction(
@@ -15,7 +15,7 @@ export const getAllProductsFailure = createAction(
 
 //get detail of a product
 export const getProductDetail = createAction(
-  '[Product] Get Product Detail', props<{productId: string}>()
+  '[Product] Get Product Detail', props<{productId: string, idToken: string}>()
 );
 
 export const getProductDetailSuccess = createAction(

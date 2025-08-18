@@ -14,7 +14,7 @@ export const initialProductState: ProductState = {
 export const productReducer = createReducer(
   initialProductState,
 
-  on(ProductActions.getAllProducts, (state, {type}) => {
+  on(ProductActions.getAllProducts, (state, {type,idToken}) => {
     console.log(type);
     return{
       ...state,

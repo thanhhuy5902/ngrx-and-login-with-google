@@ -9,7 +9,7 @@ export const getAllProductsEffect = createEffect(
   (actions$ = inject(Actions), productService= inject(ProductsService)) =>{
     return actions$.pipe(
       ofType(ProductActions.getAllProducts),
-      switchMap(() =>productService.getAllProducts().pipe(
+      switchMap((action) =>productService.getAllProducts(action.idToken).pipe(
           map((products) => {
             console.log(products);
             return ProductActions.getAllProductsSuccess({products:products});
@@ -28,7 +28,7 @@ export const getProductDetailEffect = createEffect(
   (actions$ = inject(Actions), productService= inject(ProductsService)) =>{
     return actions$.pipe(
       ofType(ProductActions.getProductDetail),
-      switchMap((action) => productService.getProductById(action.productId).pipe(
+      switchMap((action) => productService.getProductById(action.productId, action.idToken).pipe(
         map((product) => {
           console.log(product);
           return ProductActions.getProductDetailSuccess({product: product});

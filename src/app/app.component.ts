@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import {Auth, onAuthStateChanged} from '@angular/fire/auth';
 import {Store} from '@ngrx/store';
 import {AuthState} from './ngrx/state/auth.state';
 import * as AuthActions from './ngrx/actions/auth.actions';
+import * as ProductActions from './ngrx/actions/product.actions';
+import {Observable, Subscription} from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -11,14 +13,19 @@ import * as AuthActions from './ngrx/actions/auth.actions';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   title = 'demo-full-ngrx';
+  subscriptions: Subscription[] = [];
+  idToken$ !: Observable<string>
+  idToken: string = '';
   constructor(
     private auth: Auth,
     private store: Store<{
       auth: AuthState
     }>
     ) {
+
+    this.idToken$ = this.store.select('auth','idToken')
     this.auth.onAuthStateChanged(async (auth:any) =>{
       if (auth) {
 
@@ -30,6 +37,8 @@ export class AppComponent {
           photoURL: auth.photoURL
         }
         this.store.dispatch(AuthActions.storeCurrentUser({user:user, idToken: idToken}))
+        this.store.dispatch(ProductActions.getAllProducts({idToken: this.idToken}));
+
 
 
 
@@ -37,5 +46,17 @@ export class AppComponent {
         console.log('No user is signed in.');
       }
     })
+  }
+
+  ngOnInit() {
+    this.subscriptions.push(
+      this.idToken$.subscribe((idToken:string) => {
+        if (idToken) {
+          console.log('ID Token:', idToken);
+          this.idToken = idToken;
+        }
+      })
+
+    )
   }
 }

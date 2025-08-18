@@ -9,16 +9,24 @@ export class ProductsService {
 
   constructor(private http: HttpClient) { }
 
-  getAllProducts(){
-    return this.http.get<ProductModel[]>('http://localhost:3000/product');
+  getAllProducts(idToken: string){
+    return this.http.get<ProductModel[]>('http://localhost:3000/product',{
+      headers:{
+        Authorization:  idToken
+      }
+    });
   }
 
   createProduct(product: ProductModel) {
     return this.http.post<ProductModel[]>('http://localhost:3000/product', product);
   }
 
-  getProductById(id: string) {
-    return this.http.get<ProductModel>('http://localhost:3000/product/get-by-id/' + id);
+  getProductById(id: string, idToken: string) {
+    return this.http.get<ProductModel>(`http://localhost:3000/product/get-by-id/${id}`,{
+      headers:{
+        Authorization: idToken
+      }
+    });
 
   }
 }

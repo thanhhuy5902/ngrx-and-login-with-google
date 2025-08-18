@@ -27,6 +27,7 @@ import {ProductState} from '../../ngrx/state/product.state';
 import * as ProductActions from '../../ngrx/actions/product.actions';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
+import {idToken} from '@angular/fire/auth';
 
 @Component({
   selector: 'app-home',
@@ -55,6 +56,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   currentUser$ !: Observable<any>;
   idToken$ !: Observable<string>;
   productsList$ !: Observable<ProductModel[]>;
+  idToken: string = '';
 
 
 
@@ -71,11 +73,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     // this.isLoading$ = this.store.select("character",'isLoading')
     // this.characterList$ = this.store.select('character', 'characterList')
     // this.currentUser$ = this.store.select('auth', 'currentUser')
-    // this.idToken$ = this.store.select('auth', 'idToken')
+    this.idToken$ = this.store.select('auth', 'idToken')
     // this.getCharacter()
     this.productsList$ = this.store.select('product', 'productList');
 
-    this.store.dispatch(ProductActions.getAllProducts());
+
 
 
 
@@ -123,9 +125,11 @@ export class HomeComponent implements OnInit, OnDestroy {
       //   }
       // }),
       //
-      // this.idToken$.subscribe((idToken:string) => {
-      //   console.log(idToken);
-      // }),
+      this.idToken$.subscribe((idToken:string) => {
+        if (idToken) {
+          this.idToken = idToken
+        }
+      }),
 
       this.productsList$.subscribe((products: ProductModel[]) => {
         if (products.length > 0) {
@@ -135,6 +139,8 @@ export class HomeComponent implements OnInit, OnDestroy {
         }
       })
     )
+    if(this.idToken !== ''){
+    }
 
   }
 
